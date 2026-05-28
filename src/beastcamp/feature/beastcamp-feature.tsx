@@ -130,8 +130,8 @@ export function BeastCampFeature() {
             updateBlock={updateBlock}
           />
 
-          <section className="grid gap-4 rounded-md border border-white/10 bg-slate-950/65 p-4 md:grid-cols-2">
-            <div>
+          <section className="grid min-w-0 gap-4 overflow-hidden rounded-md border border-white/10 bg-slate-950/65 p-4 md:grid-cols-2">
+            <div className="min-w-0">
               <h2 className="text-lg font-semibold text-white">Growth Simulator</h2>
               <p className="mt-1 text-sm text-slate-400">{outcome.notes.join(' ')}</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
@@ -141,12 +141,12 @@ export function BeastCampFeature() {
                 <StatMeter label="Base Spirit" value={archetype.baseStats.spirit} />
               </div>
             </div>
-            <div className="rounded-md border border-white/10 bg-slate-900/70 p-3">
+            <div className="min-w-0 rounded-md border border-white/10 bg-slate-900/70 p-3">
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
                 <Activity className="size-4 text-cyan-300" />
                 Metadata Snapshot
               </div>
-              <pre className="mt-3 max-h-64 overflow-auto rounded-sm bg-black/40 p-3 text-[0.68rem] leading-5 text-slate-300">
+              <pre className="mt-3 max-h-64 max-w-full overflow-auto rounded-sm bg-black/40 p-3 text-[0.68rem] leading-5 text-slate-300">
                 {JSON.stringify(metadata, null, 2)}
               </pre>
             </div>
