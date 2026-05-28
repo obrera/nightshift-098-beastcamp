@@ -81,7 +81,7 @@ export function BeastCampFeature() {
       </section>
 
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:px-8">
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <section className="rounded-md border border-white/10 bg-slate-950/65 p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -153,7 +153,7 @@ export function BeastCampFeature() {
           </section>
         </div>
 
-        <aside className="space-y-5 lg:sticky lg:top-5 lg:self-start">
+        <aside className="min-w-0 space-y-5 lg:sticky lg:top-5 lg:self-start">
           <CompanionPreview archetype={archetype} outcome={outcome} svg={svg} />
           <MintPanel metadata={metadata} metadataUri={metadataUri} />
         </aside>

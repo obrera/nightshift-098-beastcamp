@@ -14,7 +14,7 @@ export function ScheduleGrid({
   updateBlock: (index: number, focus: TrainingFocus) => void
 }) {
   return (
-    <section className="rounded-md border border-white/10 bg-slate-950/65 p-4">
+    <section className="min-w-0 overflow-hidden rounded-md border border-white/10 bg-slate-950/65 p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-semibold text-white">Camp Schedule</h2>
