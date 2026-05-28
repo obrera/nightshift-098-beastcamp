@@ -1,50 +1,12 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter } from 'react-router'
 
-import type { ShellNotFoundProps } from '@/shell/data-access/shell-not-found-props'
-
-import { ShellFeature, ShellUiLoader } from '@/shell/feature'
+import { BeastCampFeature } from '@/beastcamp/feature/beastcamp-feature'
 
 export const appRouter = createBrowserRouter(
   [
     {
-      children: [
-        { element: <Navigate replace to="/wallet" />, index: true },
-        {
-          lazy: () => import('@/about/feature/about-feature'),
-          path: 'about',
-        },
-        {
-          lazy: () => import('@/wallet/feature/wallet-feature'),
-          path: 'wallet',
-        },
-        {
-          lazy: () => import('@/shell/feature/shell-not-found-feature'),
-          loader: (): ShellNotFoundProps => ({
-            links: [
-              {
-                description: 'Learn what this starter includes and how the wallet playground is organized.',
-                title: 'About',
-                to: '/about',
-              },
-              {
-                description: 'Open the wallet screen if you were looking for connection and signing tools.',
-                title: 'Wallet',
-                to: '/wallet',
-              },
-            ],
-          }),
-          path: '*',
-        },
-      ],
-      element: (
-        <ShellFeature
-          links={[
-            { label: 'Wallet', to: '/wallet' },
-            { label: 'About', to: '/about' },
-          ]}
-        />
-      ),
-      hydrateFallbackElement: <ShellUiLoader fullScreen />,
+      element: <BeastCampFeature />,
+      path: '*',
     },
   ],
   {

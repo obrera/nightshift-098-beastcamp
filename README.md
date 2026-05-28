@@ -1,51 +1,63 @@
-# nightshift-098-beastcamp
+# BeastCamp
 
-React 19 app with Vite, TypeScript, Tailwind CSS v4, wallet-ui, and Solana Kit.
+Nightshift build 098: a Solana game-assets app where players train a companion through a camp week, preview first-party metadata/media, connect a wallet, and mint the trained result as an MPL Core devnet asset.
 
-## Features
+Live URL placeholder: https://beastcamp098.colmena.dev
 
-- React 19 with Vite 7
-- Solana wallet playground with Wallet Standard support
-- Solana Devnet, Localnet, and Testnet cluster switching
-- Tailwind CSS v4 and `tw-animate-css`
-- TypeScript with strict checking
-- shadcn/ui primitives powered by Base UI and Lucide icons
-- System-aware light and dark theme support with persisted preference
+## Challenge Reference
 
-## Development
+- Build: 098
+- App: BeastCamp
+- Prior build to avoid repeating: 097 RuneForge
+- Required shape: game creature/training scheduler with wallet-signed MPL Core minting
+
+## Capabilities
+
+- Companion archetype selection with different base stats and growth traits
+- Seven-day training schedule planner with drill assignment and cadence intensity
+- Growth simulator for stamina, mood, stress, rarity, and trained stats
+- First-party JSON metadata and generated SVG media preview
+- Wallet-critical devnet MPL Core mint panel using `@wallet-ui/react`, `@solana/kit`, and `@obrera/mpl-core-kit-lib`
+- Hono/Bun production server with `/api/metadata/:id`, `/api/media/:id`, and `/api/verify`
+
+## Agent Metadata
+
+- Implementation agent: Codex
+- Model family: GPT-5 coding agent
+- Date: 2026-05-28
+- Repository: https://github.com/obrera/nightshift-098-beastcamp
+
+## Run Locally
 
 ```bash
 bun install
 bun run dev
 ```
 
-Open `http://localhost:5173` to view the app.
+Open `http://localhost:5173`.
 
-## Commands
+## Production Server
 
 ```bash
 bun run build
-bun run ci
-bun run lint
-bun run lint:fix
-bun run preview
-bun run check-types
+PUBLIC_BASE_URL=https://beastcamp098.colmena.dev PORT=3000 bun run start
 ```
 
-## Adding Components
+The production server serves `dist` and first-party API routes on port 3000.
 
-Use the shadcn CLI to scaffold more UI primitives:
+## Validation
 
 ```bash
-bunx --bun shadcn@latest add button
+bun run lint:fix
+bun run check-types
+bun run build
+bun run smoke
 ```
 
-Generated components are written to `src/components/ui`.
+## Docker
 
-## Usage
-
-Import components from the `@/components` alias:
-
-```tsx
-import { Button } from '@/components/ui/button'
+```bash
+docker compose up --build
 ```
+
+Dokploy can use this repository source with `PUBLIC_BASE_URL=https://beastcamp098.colmena.dev` and `PORT=3000`.
